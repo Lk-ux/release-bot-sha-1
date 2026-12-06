@@ -1,0 +1,23 @@
+{
+  "name": "release-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "node scripts/generate-wrangler-config.mjs && wrangler dev",
+    "deploy": "node scripts/deploy-cloudflare.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/cloudflare-config.test.mjs && vitest run",
+    "test:config": "node --test scripts/cloudflare-config.test.mjs",
+    "test:watch": "vitest",
+    "db:migrate:local": "node scripts/migrate-d1.mjs --local",
+    "db:migrate:remote": "node scripts/migrate-d1.mjs --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261203.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}
